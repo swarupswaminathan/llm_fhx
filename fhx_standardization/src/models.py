@@ -3,21 +3,9 @@
 from dataclasses import dataclass, field
 from typing import List, Optional
 
-from .constants import (  # noqa: F401 - re-exported for convenience
-    DEGREE_UNSPECIFIED,
-    FHX_RELATIVE_DEGREE,
-    FHX_STATUS_NO,
-    FHX_STATUS_NOT_MENTIONED,
-    FHX_STATUS_VALUES,
-    FHX_STATUS_YES,
-    LINEAGE_VALUES,
-)
-
-
 # ============================================================
 # Canonical schema
 # ============================================================
-
 
 @dataclass
 class ParsedRelative:
