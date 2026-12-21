@@ -17,7 +17,11 @@ import json
 from dataclasses import asdict
 from typing import Any, Dict
 
-
+from .parser import (
+    parse_fhx_label,
+    render_entry,
+    sort_entries,
+)
 
 def standardize_fhx_label(fhx_label: str) -> Dict[str, Any]:
     """
@@ -33,6 +37,7 @@ def standardize_fhx_label(fhx_label: str) -> Dict[str, Any]:
           - parsed_items: structured per-entry parse (logging/debug info)
           - failed_match: True if any FHX label was ambiguous/unmapped
     """
+    # TODO
     
     return {
         "raw_input": fhx_label,
