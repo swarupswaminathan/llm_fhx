@@ -20,7 +20,7 @@ class ParsedRelative:
     relative: Optional[str]                 # canonical term from CANONICAL_FHX_TERMS, e.g. "maternal grandmother"
     degree: Optional[int] = None            # from FHX_RELATIVE_DEGREE, or DEGREE_UNSPECIFIED (999)
     lineage: Optional[str] = None           # one of LINEAGE_VALUES, or None when not stated
-    plural: bool = False                    # "cousins", "sisters" -> more than one relative of this type
+    count: int | str | None = None          # number of relatives: an int (e.g. 2), "M" (multiple, number unstated), or None when single
     possible: bool = False                  # uncertainty, e.g. "possibly mother"
     details: List[str] = field(default_factory=list)   # preserved modifiers, e.g. ["blind"], ["elevated IOP"]
 

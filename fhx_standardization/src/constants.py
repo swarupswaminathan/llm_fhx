@@ -240,3 +240,67 @@ FHX_RELATIVE_DEGREE = {
     "niece" : 4,
     "nephew" : 4,
 }
+
+
+# ============================================================
+# Parsing vocabularies 
+# ============================================================
+
+# Leading status keyword (regex, matched on lowercased text) -> (status, confidence flag).
+# Checked in order, so longer / more specific keywords come first.
+# "unknown" and "n/a" are labeled "Not mentioned" by convention.
+STATUS_KEYWORDS = [
+    (r"^not\s+mentioned\b", FHX_STATUS_NOT_MENTIONED, "clean"),
+    (r"^yes\b", FHX_STATUS_YES, "clean"),
+    (r"^no\b", FHX_STATUS_NO, "clean"),    
+    (r"^n/?a\b", FHX_STATUS_NOT_MENTIONED, "clean"),
+    (r"^unknown\b", FHX_STATUS_NOT_MENTIONED, "clean"),
+    # Typos such as "Not entioned".
+    (r"^not\b(?:\s+[a-z]*ention\w*)?", FHX_STATUS_NOT_MENTIONED, "corrected"),
+]
+
+# Uncertainty words: "possibly mother", "maternal aunt (possible)"
+POSSIBLE_TOKENS = ["possibly", "possible", "maybe", "probably", "probable", "questionable", r"\?"]
+
+# Count value for "more than one, number not stated" ("many uncles", "sisters"); rendered "xM".
+COUNT_MULTIPLE = "M"
+
+# Count words before a relative: "2 cousins", "many uncles", "both sisters"
+COUNT_WORDS = {
+    "two": 2, 
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "some": COUNT_MULTIPLE,
+    "many": COUNT_MULTIPLE,
+    "several": COUNT_MULTIPLE,
+    "multiple": COUNT_MULTIPLE,
+    "both": 2,
+}
+
+# Words that name a side of the family: "aunt (father side)", "on mother's side"
+LINEAGE_SIDE_WORDS = {
+    "mother" : LINEAGE_MATERNAL,
+    "mom" : LINEAGE_MATERNAL,
+    "maternal" : LINEAGE_MATERNAL,
+    "father" : LINEAGE_PATERNAL,
+    "dad" : LINEAGE_PATERNAL,
+    "paternal" : LINEAGE_PATERNAL,
+}
+
+# Mentions of family without a specific relative -> degree DEGREE_UNSPECIFIED.
+UNSPECIFIED_RELATIVE_TERMS = {
+    "family",
+    "family member",
+    "relative",
+    "other relative",
+    "other",
+    "extended family",
+    "other family member",
+}
+
+# Irregular plurals; regular ones drop a trailing "s".
+IRREGULAR_PLURALS = {
+    "children" : "child",
+}

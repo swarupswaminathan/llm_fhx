@@ -19,32 +19,37 @@ from typing import Any, Dict
 
 from .parser import (
     parse_fhx_label,
-    render_entry,
-    sort_entries,
+    render_fhx_label,
 )
+
+FAILED_MATCH_FLAGS = {"ambiguous", "unmapped"}
+
 
 def standardize_fhx_label(fhx_label: str) -> Dict[str, Any]:
     """
-    Standardize a single per-eye procedure label.
+    Standardize a single FHx glaucoma label.
 
     Args:
-        fhx_label: Raw FHX label text.
+        fhx_label: Raw FHx label text, e.g. "Yes: Mother, Maternal GM (blind)".
 
     Returns:
         dict with:
-          - raw_input: the original FHX label
-          - standardized_fhx_list: standardized string ("None" if empty)
-          - parsed_items: structured per-entry parse (logging/debug info)
-          - failed_match: True if any FHX label was ambiguous/unmapped
+          - raw_input: the original FHx label
+          - standardized_fhx_list: standardized string: "No", "Not mentioned",
+            "Yes", or "Yes: <relatives>" (sorted by degree, then alphabetically)
+          - parsed_items: structured parse (status, relatives, degrees, lineage,
+            details) for logging/debugging
+          - failed_match: True if the status or any relative was ambiguous/unmapped
     """
-    # TODO
-    
+    parsed = parse_fhx_label(fhx_label)
+
     return {
         "raw_input": fhx_label,
-        "standardized_fhx_list": "TEST_LABEL_STANDARDIZED",
-        "parsed_items": "TEST_PARSED_ITEMS",
-        "failed_match": False,
+        "standardized_fhx_list": render_fhx_label(parsed),
+        "parsed_items": asdict(parsed),
+        "failed_match": parsed.confidence_flag in FAILED_MATCH_FLAGS,
     }
+
 
 if __name__ == "__main__":
     examples = [
@@ -52,6 +57,9 @@ if __name__ == "__main__":
         ("no"),
         ("unknown"),
         ("yes: mother, brother"),
+        ("Yes: 3 cousins (possibly), maternal GM (blind)"),
+        ("yes: neice, maternal cousin"),
+        ("yes: brother, brother, sisters"),
     ]
 
     for label in examples:
