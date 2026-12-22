@@ -276,8 +276,8 @@ def _merge_counts(a, b):
 def render_entry(entry: ParsedRelative) -> str:
     """
     Render one relative, e.g. "maternal aunt", "possible mother", "sister x2",
-    "cousin xM". Clinical details are kept in parsed_items but left out of the
-    string, so labels that name the same relatives compare equal.
+    "cousin xM". Details are not added here; render_fhx_label() adds them
+    in parentheses.
     """
     return _render_base(entry) + _render_count(entry.count)
 
@@ -292,16 +292,28 @@ def render_fhx_label(parsed: ParsedFhx) -> str:
         return parsed.fhx_status
 
     merged: Dict[str, object] = {}       # base name -> count, in sorted order
+    details: Dict[str, list] = {}
     for entry in sort_entries(parsed.relatives):
         base = _render_base(entry)
         if base in merged:
             merged[base] = _merge_counts(merged[base], entry.count)
         else:
             merged[base] = entry.count
+        details.setdefault(base, []).extend(entry.details)
 
-    # A plain "family" / "relatives" adds nothing beyond "Yes"; keep it only when
-    # it carries lineage or uncertainty ("maternal relative", "possible relative").
-    rendered = [base + _render_count(count) for base, count in merged.items() if base != "relative"]
+    # A vague term ("family", "other relatives") is written as "unspecified relative".
+    # If it is the only entry and has no details, the label stays a plain "Yes".
+    rendered = []
+    for base, count in merged.items():
+        notes = details[base]
+        if base == "relative":
+            if len(merged) == 1 and not notes:
+                continue
+            base, count = "unspecified relative", None
+        text = base + _render_count(count)
+        if notes:
+            text += f" ({', '.join(notes)})"
+        rendered.append(text)
     if not rendered:
         return FHX_STATUS_YES
     return f"{FHX_STATUS_YES}: {', '.join(rendered)}"

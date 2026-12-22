@@ -104,10 +104,12 @@ SYNONYMS_FHX_TERMS = {
     # grandmother
     "grandmother" : "grandmother",
     "gm" : "grandmother",
+    "grandma" : "grandmother",
 
     # grandfather
     "grandfather" : "grandfather",
     "gf" : "grandfather",
+    "grandpa" : "grandfather",
 
     # grandparent
     "grandparent" : "grandparent",
