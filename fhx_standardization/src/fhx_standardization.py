@@ -57,9 +57,15 @@ if __name__ == "__main__":
         ("no"),
         ("unknown"),
         ("yes: mother, brother"),
-        ("Yes: 3 cousins (possibly), maternal GM (blind)"),
         ("yes: neice, maternal cousin"),
         ("yes: brother, brother, sisters"),
+
+        # TODO: fix these examples
+        ("Yes: 3 cousins (possibly), maternal GM (blind)"),
+        ("Yes: Maternal Grandma (blind), paternal aunt"),
+        ("Yes: brother, many uncles (elevated IOP)"),
+        ("Yes: cousins, other relatives"),
+        ("Yes: paternal grandfather (possibly blind), family"),
     ]
 
     for label in examples:
